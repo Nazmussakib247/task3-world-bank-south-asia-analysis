@@ -15,6 +15,9 @@ COUNTRIES = ['Bangladesh', 'India', 'Nepal', 'Pakistan', 'Sri Lanka']
 df = pd.read_csv(DATA)
 expected = 5 * 25
 assert len(df) == expected, f'Expected {expected} rows; found {len(df)}'
+expected_pairs = {(country, year) for country in COUNTRIES for year in range(2000, 2025)}
+actual_pairs = set(zip(df.country, df.year))
+assert actual_pairs == expected_pairs, 'Expected one observation for each country and year from 2000 through 2024'
 assert df[['gdp_pc_2015_usd', 'life_expectancy_years']].notna().all().all()
 assert not df.duplicated(['country_code', 'year']).any()
 assert (df.gdp_pc_2015_usd > 0).all()
